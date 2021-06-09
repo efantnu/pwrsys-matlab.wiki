@@ -1,0 +1,1 @@
+1. Check if it is possible to explode the library in several .slx files
