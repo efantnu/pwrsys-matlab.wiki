@@ -107,11 +107,85 @@ Status on the new version: **updated internal blocks**
 Updated internal blocks: digital_integrator inside PI_Kp_Ti_AntiWindup 
 
 # idqref_gen_for_cnst_p
-Calculates the reference current to a dq regulator in 'acb' reference frame for removing instantaneous active power oscillations caused by the present of negative sequence in the grid voltage. Works for an 'acb' reference frame, **not for '-w' frame**.
-
 Status on the new version: **updated, changed**
 
+Calculates the reference current to a dq regulator in 'acb' reference frame for removing instantaneous active power oscillations caused by the present of negative sequence in the grid voltage. Works for an 'acb' reference frame, **not for '-w' frame**.
+
+
 The main function of the block is still the same, but the new version checks if a matrix is invertible prior to inversion. If the matrix is not invertible, the references is set to zero.
+
+# Single_Dual_Current_Regulator
+Status on the new version: **updated, changed**
+
+Main changes:
+* Notches and DSC are now adaptive to frequency
+* notch filters are digital filters
+* New Enable block used for controlling the follow-up and switchover logic between dual and single
+* All blocks with integrator use the new digital integrator (Idq_Dec_Signs_Fdbk_Ref)
+
+# DualRegulator
+Status on the new version: **moved to garbage**
+
+# Idq_Dec_Signs_Fdbk_Ref
+Status on the new version: **internal blocks updated**
+
+Integrators and the blocks that use integrators have been updated.
+
+# PWM_single_dual
+Status on the new version: **no changes**
+
+# PWM_abc_negwt_acb
+Status on the new version: **moved to garbage**
+
+This block has the input for a dual regulator operating in the 'negative w' frame. This frame has been abandoned.
+
+# LSC_LCL_Trafo
+Status on the new version: **no changes**
+
+# LSC_LCL_Trafo_AvgxSwitch
+Status on the new version: **no changes**
+
+# LSC_LCL_Trafo_NoSwitching
+Status on the new version: **no changes**
+
+# Ideal3PhaseVoltSource
+Status on the new version: **major changes**
+
+Main changes: 
+* internal calculation of 'time' inside the voltage source with an integrator (gain is equal to f_pu).
+* new input f_pu, replaced the old 'time_s' input. Changing f_pu can be used to simulate changes to the system's frequency.
+* new input Harm_nr, instead of the old 'f_pu', will generate the harmonics with correct 'sequences'... the third will be zero, the fifth negative, seventh positive, etc.
+
+# Enabled
+Status on the new version: **new block**
+
+    if En > 0
+        Enabled = 1;
+        Disabled = 0;
+    else
+        Enabled = 0;
+        Disabled = 1;
+    end
+
+# Storage
+Status on the new version: **new block**
+
+    if Store ==1     
+        Output = Input;
+    else
+        Output = old ouptut;
+    end
+
+
+
+
+
+
+
+
+
+
+
 
 
 
