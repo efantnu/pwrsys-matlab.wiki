@@ -4,7 +4,7 @@ Status on the old version
 Status on the new version: placed in the garbage
 * The minus_wt reference frame was mostly abandoned in June 2021, a reference frame based on “acb” transformations is adopted from now on.
 
-# Inputs
+## Inputs
 1. vabc: phase to neutral voltages with an amplitude expected to be scaled to 1 at rated
 ## Outputs
 1. f_pu: frequency from a matlab PLL (3ph) block scaled by a gain of 1/fn
